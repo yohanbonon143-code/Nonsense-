@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #fff3b0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Glass card */
+.container {
+    max-width: 650px;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+h1 { margin-bottom: 20px; }
+
+p {
+    font-size: 1.15em;
+    line-height: 1.6;
+    min-height: 80px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    background-color: #ff9ecf;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+button:hover { background-color: #ff6fb5; }
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC (replace file name if you want) -->
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <button id="btn" onclick="nextPage()">Continue</button>
+</div>
+
+<script>
+// 🔥 PUT HER NAME HERE
+const herName = "Dear Angel";
+
+const pages = [
+{
+title: "Some stories don’t really end…",
+text: "They just pause. Life gets busy. People drift. Time passes."
+},
+{
+title: "We had a chapter before",
+text: "We shared moments, conversations, and feelings that were real. But situations changed… and slowly, we faded."
+},
+{
+title: "Then we found our way back",
+text: "I didn’t expect anything. But the comfort was still there. It didn’t feel new — it felt familiar."
+},
+{
+title: "The honest truth",
+text: "I thought it was just memories. But talking to you still feels different — calm, happy, and genuine."
+},
+{
+title: "I still like you, " + herName + ".",
+text: "Maybe I never really stopped. I’m not rushing anything and not expecting anything. I just wanted to be honest — because what we have still means something to me."
+}
+];
+
+let currentPage = 0;
+const titleEl = document.getElementById("title");
+const textEl = document.getElementById("text");
+const btn = document.getElementById("btn");
+
+// Typewriter effect
+function typeText(element, text, speed = 30) {
+    element.innerHTML = "";
+    let i = 0;
+    const interval = setInterval(() => {
+        element.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(interval);
+    }, speed);
+}
+
+function renderPage() {
+    const page = pages[currentPage];
+    titleEl.innerText = page.title;
+    typeText(textEl, page.text);
+
+    if (currentPage === pages.length - 1) {
+        btn.style.display = "none";
+    }
+}
+
+function nextPage() {
+    currentPage++;
+    renderPage();
+}
+
+// Autoplay music after first click
+document.body.addEventListener("click", () => {
+    document.getElementById("bgm").play();
+}, { once: true });
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+renderPage();
+</script>
+
+</body>
+</html>
